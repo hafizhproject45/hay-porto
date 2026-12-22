@@ -1,7 +1,7 @@
 import { config } from 'dotenv';
 import { defineConfig } from 'prisma/config';
 
-// Next.js membaca .env.local; Prisma CLI tidak. Muat keduanya (yang pertama menang).
+// Next.js membaca .env; Prisma CLI tidak. Muat file yang sama (yang pertama menang).
 config({ path: ['.env.local', '.env'], quiet: true });
 
 const directUrl = process.env.DIRECT_URL;

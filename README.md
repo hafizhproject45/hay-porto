@@ -14,7 +14,7 @@ Situs portofolio pribadi Hafizh Athallah Yovanka. Fondasi repo sudah siap; fitur
 ```sh
 nvm use            # Node 22
 npm ci
-cp .env.example .env.local   # isi nilai Supabase dev-porto
+cp .env.example .env   # isi nilai Supabase dev-porto
 npm run dev
 ```
 
