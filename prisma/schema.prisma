@@ -1,0 +1,10 @@
+// Standard: docs/standards/backend/RULES.md
+generator client {
+  provider        = "prisma-client"
+  output          = "../src/generated/prisma"
+  previewFeatures = ["partialIndexes"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
