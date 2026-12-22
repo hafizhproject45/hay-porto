@@ -18,12 +18,12 @@ Target biaya: **Rp0**. Semua batas di bawah adalah batas paket gratis; melewatin
 
 ## Supabase
 
-| Project      | Ref                        | Region            |
-| ------------ | -------------------------- | ----------------- |
-| `dev-porto`  | TBD (dicatat saat Task 11) | West EU, kode TBD |
-| `prod-porto` | TBD (dicatat saat Task 11) | West EU, kode TBD |
+| Project      | Ref                    | Region      | Host pooler                           |
+| ------------ | ---------------------- | ----------- | ------------------------------------- |
+| `dev-porto`  | `slbgjepsjmcvuhbswyxm` | `eu-west-1` | `aws-0-eu-west-1.pooler.supabase.com` |
+| `prod-porto` | `ssuvwtqgszudlonumqgq` | `eu-west-1` | `aws-1-eu-west-1.pooler.supabase.com` |
 
-Region tidak bisa diubah setelah project dibuat. Host pooler berbentuk `aws-<n>-<region>.pooler.supabase.com`. Ambil string koneksi dari dashboard → **Connect**, jangan menebak host.
+Region tidak bisa diubah setelah project dibuat. Prefix host pooler (`aws-0` atau `aws-1`) berbeda per project, seperti tabel di atas; host yang salah menghasilkan error `tenant/user ... not found`. Ambil string koneksi dari dashboard → **Connect**, jangan menebak host.
 
 ## Environment variable
 
