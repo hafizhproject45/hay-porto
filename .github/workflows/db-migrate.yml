@@ -1,0 +1,50 @@
+name: DB migrate
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Database target (nama environment = nama branch)
+        type: choice
+        options: [development, production]
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-migrate-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    name: prisma migrate deploy → ${{ inputs.environment }}
+    runs-on: ubuntu-latest
+    # GitHub Environment: secret DIRECT_URL per environment (tanpa approval reviewer, D11).
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Migrasi diambil dari branch yang sesuai, bukan dari branch tempat workflow dipicu.
+          ref: ${{ inputs.environment }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Cek DIRECT_URL
+        env:
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
+        run: |
+          if [ -z "$DIRECT_URL" ]; then
+            echo "::error::Secret DIRECT_URL belum diisi di environment ${{ inputs.environment }}"
+            exit 1
+          fi
+      - name: Status sebelum (informasi)
+        env:
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
+        run: npx prisma migrate status || true
+      - name: Terapkan migrasi
+        env:
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
+        run: npx prisma migrate deploy

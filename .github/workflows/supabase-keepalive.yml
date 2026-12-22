@@ -1,0 +1,32 @@
+name: Supabase keep-alive
+
+on:
+  schedule:
+    # Senin & Kamis 01:00 UTC = 08:00 WIB. Supabase Free di-pause setelah 1 minggu tidak aktif.
+    - cron: '0 1 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    name: ping ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [DEV, PROD]
+    steps:
+      - name: Pastikan psql tersedia
+        run: command -v psql || (sudo apt-get update && sudo apt-get install -y postgresql-client)
+      - name: Query ringan
+        env:
+          # Repository secret (bukan environment secret) agar job terjadwal tidak menunggu approval production.
+          DATABASE_URL: ${{ secrets[format('SUPABASE_{0}_DATABASE_URL', matrix.target)] }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::Secret SUPABASE_${{ matrix.target }}_DATABASE_URL belum diisi"
+            exit 1
+          fi
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc 'select 1'
