@@ -1,0 +1,9 @@
+@AGENTS.md
+@docs/standards/WORKFLOW.md
+@docs/standards/DEPLOYMENT.md
+@docs/standards/frontend/STACK.md
+@docs/standards/frontend/ARCHITECTURE.md
+@docs/standards/frontend/RULES.md
+@docs/standards/backend/STACK.md
+@docs/standards/backend/ARCHITECTURE.md
+@docs/standards/backend/RULES.md
