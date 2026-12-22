@@ -8,7 +8,7 @@ Target biaya: **Rp0**. Semua batas di bawah adalah batas paket gratis; melewatin
 | ------------- | ---------------------------------------------------- | ---------------------------------- | ------------------- | ------------------------------- |
 | `production`  | Production deployment                                | `https://hay-porto.vercel.app`     | `prod-porto`        | Vercel env scope **Production** |
 | `development` | Preview deployment (domain tetap per branch)         | `https://dev-hay-porto.vercel.app` | `dev-porto`         | Vercel env scope **Preview**    |
-| branch lain   | tidak deploy (`vercel.json` `git.deploymentEnabled`) | —                                  | lokal → `dev-porto` | `.env.local`                    |
+| branch lain   | tidak deploy (`vercel.json` `git.deploymentEnabled`) | —                                  | lokal → `dev-porto` | `.env`                          |
 
 - Vercel project: akun pribadi `hafizhproject45`, project `hay-porto`. Production Branch = `production`, diatur di Project Settings → **Environments → Production → Branch Tracking** (tidak bisa diubah lewat API di Hobby).
 - Domain `*.vercel.app` ditambahkan di Project Settings → **Domains**; `dev-hay-porto.vercel.app` diikat ke branch `development`. Nama bebas `*.vercel.app` bisa sudah dipakai akun lain (mis. `hay.vercel.app` sudah dipakai pihak lain).
