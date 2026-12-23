@@ -1,5 +1,4 @@
 import { Suspense } from 'react';
-import { notFound } from 'next/navigation';
 import { CaseStudyFallback } from '@/features/portfolio';
 import {
   CaseStudyView,
@@ -20,17 +19,13 @@ export async function generateMetadata({
   return { title: title ? `${title} | Hafizh Athallah Yovanka` : undefined };
 }
 
-export default async function CaseStudyPage({
-  params,
-}: PageProps<'/proyek/[slug]'>) {
-  // Dicek sebelum streaming agar slug tak dikenal mendapat status 404, bukan 200.
-  const { slug } = await params;
-  if (!(await listProjectSlugs()).includes(slug)) notFound();
-
+export default function CaseStudyPage({ params }: PageProps<'/proyek/[slug]'>) {
+  // params dibaca di dalam <Suspense> agar App Shell bisa dipakai ulang
+  // (instant navigation). Slug tak dikenal memanggil notFound() di dalamnya.
   return (
     <main id='isi'>
       <Suspense fallback={<CaseStudyFallback />}>
-        <CaseStudyView slug={slug} />
+        <CaseStudyView slug={params.then((value) => value.slug)} />
       </Suspense>
     </main>
   );

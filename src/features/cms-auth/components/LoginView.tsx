@@ -21,7 +21,7 @@ export async function LoginView() {
       <header className='flex flex-wrap items-center justify-between gap-4'>
         <Link
           href='/'
-          className='font-display text-[1.625rem] leading-none font-semibold tracking-[-0.02em]'
+          className='inline-flex min-h-11 items-center font-display text-[1.625rem] leading-none font-semibold tracking-[-0.02em]'
         >
           Hafizh
         </Link>

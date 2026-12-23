@@ -36,7 +36,7 @@ export async function CmsShell({ children }: { children: ReactNode }) {
       brand={
         <Link
           href='/cms'
-          className='flex items-baseline gap-2 font-display text-[1.5rem] leading-none font-semibold tracking-[-0.02em] text-ink'
+          className='flex min-h-11 items-center gap-2 font-display text-[1.5rem] leading-none font-semibold tracking-[-0.02em] text-ink'
         >
           Hafizh
           <span className='font-mono text-meta font-normal tracking-normal text-muted'>

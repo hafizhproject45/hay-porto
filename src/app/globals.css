@@ -53,7 +53,7 @@
   --tone-on-action: #0f1014;
   --tone-danger: #ff8a80;
   --tone-nav: rgb(15 16 20 / 0.72);
-  --glow-strength: 0.45;
+  --glow-strength: 0.35;
 
   color-scheme: dark;
 }
@@ -71,7 +71,7 @@
     --tone-on-action: #0f1014;
     --tone-danger: #ff8a80;
     --tone-nav: rgb(15 16 20 / 0.72);
-    --glow-strength: 0.45;
+    --glow-strength: 0.35;
 
     color-scheme: dark;
   }
@@ -275,7 +275,7 @@
     color-mix(in srgb, var(--brand-glow-violet-deep) 55%, transparent) 55%,
     transparent
   );
-  opacity: calc(var(--glow-strength) * 1.7);
+  opacity: calc(var(--glow-strength) * 1.25);
   filter: blur(28px);
 }
 

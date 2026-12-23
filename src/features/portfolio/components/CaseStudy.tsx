@@ -8,9 +8,9 @@ import { getDictionary } from '@/shared/i18n/get-dictionary';
 import { cn } from '@/shared/lib/cn';
 import { getPortfolio, getProject } from '../queries';
 
-export async function CaseStudyView({ slug }: { slug: string }) {
-  const locale = await getLocale();
-  const project = await getProject(slug, locale);
+export async function CaseStudyView({ slug }: { slug: Promise<string> }) {
+  const [locale, resolvedSlug] = await Promise.all([getLocale(), slug]);
+  const project = await getProject(resolvedSlug, locale);
   if (!project) notFound();
 
   const t = getDictionary(locale).caseStudy;
@@ -91,7 +91,10 @@ export async function CaseStudyView({ slug }: { slug: string }) {
           <MetaText>{t.next}</MetaText>
           <Link
             href={`/proyek/${next.slug}`}
-            className={cn(textLinkClass, 'text-h3 font-semibold')}
+            className={cn(
+              textLinkClass,
+              'inline-flex min-h-11 w-fit items-center text-h3 font-semibold'
+            )}
           >
             {next.title}
           </Link>

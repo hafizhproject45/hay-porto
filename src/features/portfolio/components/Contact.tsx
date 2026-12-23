@@ -34,7 +34,7 @@ export function Contact({
             href={`mailto:${contact.email}`}
             className={cn(
               textLinkClass,
-              'mt-10 inline-block text-h3 font-semibold break-all'
+              'mt-10 inline-flex min-h-11 items-center text-h3 font-semibold break-all'
             )}
           >
             {contact.email}

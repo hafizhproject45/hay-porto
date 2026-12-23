@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { cn } from '@/shared/lib/cn';
 import type { ReactNode } from 'react';
@@ -22,6 +23,7 @@ export function MobileMenu({
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const onHome = usePathname() === '/';
   const panelId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -64,17 +66,35 @@ export function MobileMenu({
       >
         <nav aria-label={labels.nav}>
           <ul className='flex flex-col lg:flex-row lg:gap-7'>
-            {links.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className='flex min-h-11 items-center text-label font-medium text-muted transition-colors duration-150 hover:text-ink'
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+            {links.map((link) => {
+              const className =
+                'flex min-h-11 items-center text-label font-medium text-muted transition-colors duration-150 hover:text-ink';
+              const close = () => setOpen(false);
+              // Di beranda pakai anchor biasa (next/link tidak menggulir ke hash
+              // di halaman yang sama); dari halaman lain pakai Link agar gulir
+              // terjadi setelah konten yang di-stream tiba.
+              return (
+                <li key={link.href}>
+                  {onHome ? (
+                    <a
+                      href={link.href.replace(/^\//, '')}
+                      onClick={close}
+                      className={className}
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      onClick={close}
+                      className={className}
+                    >
+                      {link.label}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </nav>
         {children}

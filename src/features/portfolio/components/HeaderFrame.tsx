@@ -19,7 +19,7 @@ export function HeaderFrame({
       <div className='relative page-container flex h-[72px] items-center justify-between gap-6'>
         <Link
           href='/'
-          className='font-display text-[1.625rem] leading-none font-semibold tracking-[-0.02em] [font-variation-settings:"opsz"_48,"SOFT"_50]'
+          className='inline-flex min-h-11 items-center font-display text-[1.625rem] leading-none font-semibold tracking-[-0.02em] [font-variation-settings:"opsz"_48,"SOFT"_50]'
         >
           Hafizh
         </Link>

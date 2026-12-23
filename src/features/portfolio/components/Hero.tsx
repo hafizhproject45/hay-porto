@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { ButtonLink } from '@/shared/ui/Button';
+import { buttonClass } from '@/shared/ui/Button';
 import { Glow } from '@/shared/ui/Glow';
 import { Parallax } from './Parallax';
 import type { Dictionary } from '@/shared/i18n/get-dictionary';
@@ -44,10 +44,16 @@ export function Hero({
           {profile.headline}
         </p>
         <div className='mt-10 flex flex-wrap gap-3'>
-          <ButtonLink href={`mailto:${contact.email}`}>{t.primary}</ButtonLink>
-          <ButtonLink href='#proyek' variant='secondary'>
+          <a
+            href={`mailto:${contact.email}`}
+            className={buttonClass('primary')}
+          >
+            {t.primary}
+          </a>
+          {/* Anchor biasa: next/link tidak menggulir ke hash di halaman yang sama. */}
+          <a href='#proyek' className={buttonClass('secondary')}>
             {t.secondary}
-          </ButtonLink>
+          </a>
         </div>
       </div>
 
