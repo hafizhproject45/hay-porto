@@ -24,7 +24,7 @@
 | `DATABASE_URL`                  | Prisma runtime         | Supavisor pooler mode **transaction** (port 6543) |
 | `DIRECT_URL`                    | Prisma CLI (migrate)   | koneksi langsung / session (port 5432)            |
 
-- Lokal: `.env.local` (dibaca Next.js dan `prisma.config.ts`). Vercel: Project Settings → Environment Variables.
+- Lokal: `.env` (dibaca Next.js dan `prisma.config.ts`; di-gitignore, jangan di-commit). `.env.local` hanya untuk token yang dibuat `vercel link`. Vercel: Project Settings → Environment Variables.
 - `service_role` key tidak pernah di `NEXT_PUBLIC_*` atau dikirim ke browser.
 
 ## Script
