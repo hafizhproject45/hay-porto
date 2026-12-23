@@ -6,6 +6,7 @@ import { getDictionary } from '@/shared/i18n/get-dictionary';
 import { getPortfolio } from '../queries';
 import { About } from './About';
 import { EducationList, OrganizationList, SkillList } from './Background';
+import { Contact } from './Contact';
 import { ExperienceList } from './Experience';
 import { Hero } from './Hero';
 import { ProjectList } from './ProjectIndex';
@@ -125,6 +126,7 @@ export async function HomeView() {
           <SkillList locale={locale} t={t.skills} />
         </ListState>
       </section>
+      <Contact contact={contact} t={t.contact} />
     </>
   );
 }
