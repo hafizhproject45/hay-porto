@@ -1,7 +1,27 @@
-import type { NextRequest } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server';
+import {
+  CMS_COOKIE,
+  CMS_HOME,
+  CMS_LOGIN,
+  isCmsPath,
+} from '@/shared/lib/cms-session';
 import { updateSession } from '@/shared/supabase/middleware';
 
 export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  // Optimistic check saja: layout panel CMS membaca cookie lagi di server.
+  if (isCmsPath(pathname)) {
+    const signedIn = request.cookies.has(CMS_COOKIE);
+    const onLogin = pathname === CMS_LOGIN;
+    if (!signedIn && !onLogin) {
+      return NextResponse.redirect(new URL(CMS_LOGIN, request.url));
+    }
+    if (signedIn && onLogin) {
+      return NextResponse.redirect(new URL(CMS_HOME, request.url));
+    }
+  }
+
   return updateSession(request);
 }
 

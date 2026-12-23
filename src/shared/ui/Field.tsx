@@ -3,7 +3,7 @@ import { cn } from '@/shared/lib/cn';
 import type { ComponentProps, ReactNode } from 'react';
 
 const control =
-  'w-full rounded-sm border border-line bg-surface px-4 text-body text-ink transition-colors duration-150 placeholder:text-muted hover:border-muted focus-visible:border-accent aria-invalid:border-danger disabled:opacity-60';
+  'w-full rounded-sm border border-muted/70 bg-surface px-4 text-body text-ink transition-colors duration-150 placeholder:text-muted hover:border-ink focus-visible:border-accent aria-invalid:border-danger disabled:opacity-60';
 
 type Common = {
   label: string;
