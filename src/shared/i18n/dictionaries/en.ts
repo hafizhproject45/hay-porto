@@ -29,6 +29,7 @@ export const en: Dictionary = {
     motion: {
       pause: 'Pause background motion',
       resume: 'Resume background motion',
+      short: 'Motion',
     },
   },
   hero: {
@@ -85,16 +86,18 @@ export const en: Dictionary = {
   caseStudy: {
     back: 'All projects',
     year: 'Year',
-    role: 'Role',
     stack: 'Stack',
     problem: 'The problem',
     work: 'What I did',
+    outcome: 'The result',
+    contact: 'Working on something similar? Write to me',
     next: 'Next project',
   },
   notFound: {
     title: 'This page does not exist',
     body: 'The address you opened does not lead anywhere. The link may have changed.',
     back: 'Back to home',
+    projects: 'See all projects',
   },
   common: {
     present: 'Present',
@@ -146,6 +149,9 @@ export const en: Dictionary = {
       cvLead:
         'The CV is built from the same data as the site, in the language that is active.',
       generateCv: 'Generate CV',
+      educationCount: 'education',
+      organizationCount: 'organizations',
+      skillCount: 'skills',
     },
     form: {
       save: 'Save',
@@ -157,11 +163,14 @@ export const en: Dictionary = {
       add: 'Add entry',
       remove: 'Remove entry',
       entry: 'Entry',
+      newEntry: 'New entry',
       linesHint: 'One point per line.',
       paragraphsHint: 'Separate paragraphs with a blank line.',
       monthHint: 'Pick a month and year. If typed: YYYY-MM.',
       endHint: 'Leave empty if it is ongoing.',
       startOptionalHint: 'Leave empty if unsure; the period is not printed.',
+      optional: '(optional)',
+      requiredNote: 'Every field is required unless it is marked optional.',
     },
     profile: {
       title: 'Profile & hero',
@@ -187,9 +196,12 @@ export const en: Dictionary = {
       year: 'Year',
       stack: 'Stack',
       stackHint: 'Separate with commas. Leave empty if not confirmed.',
-      role: 'Role',
+      summary: 'Summary',
       problem: 'The problem',
       work: 'What was done',
+      outcome: 'The result',
+      outcomeHint:
+        'Shown as the last case study section. Leave empty if there is none yet; the section is hidden.',
       notFound: 'This project was not found.',
     },
     experience: {
@@ -238,13 +250,15 @@ export const en: Dictionary = {
       checkPrimary: 'White text on primary',
       checkInk: 'Primary ink on the light background',
       checkSoft: 'Primary soft on the dark background',
-      pass: 'passes',
+      pass: 'passes (min 4.5:1)',
       fail: 'below 4.5:1',
       preview: 'Preview',
       light: 'Light mode',
       dark: 'Dark mode',
       sampleButton: 'Download CV',
       sampleLink: 'Read the case study',
+      reset: 'Restore default colors',
+      defaultHint: 'Default: {hex}',
       glows:
         'The background light stops are never used for text, so they are not contrast checked.',
     },

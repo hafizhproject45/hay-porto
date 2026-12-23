@@ -40,14 +40,14 @@ export function ProjectForm({
       />
       <CmsField
         name='stack'
-        label={t.projects.stack}
+        label={`${t.projects.stack} ${t.form.optional}`}
         hint={t.projects.stackHint}
         defaultValue={project?.stack.join(', ') ?? ''}
       />
       <BilingualField
-        name='role'
-        label={t.projects.role}
-        defaults={project?.role}
+        name='summary'
+        label={t.projects.summary}
+        defaults={project?.summary}
         languages={languages}
         multiline
         rows={3}
@@ -80,6 +80,22 @@ export function ProjectForm({
         languages={languages}
         multiline
         rows={6}
+      />
+      <BilingualField
+        name='outcome'
+        label={`${t.projects.outcome} ${t.form.optional}`}
+        hint={t.projects.outcomeHint}
+        defaults={
+          project
+            ? {
+                id: joinParagraphs(project.outcome.id),
+                en: joinParagraphs(project.outcome.en),
+              }
+            : undefined
+        }
+        languages={languages}
+        multiline
+        rows={4}
       />
     </CmsForm>
   );

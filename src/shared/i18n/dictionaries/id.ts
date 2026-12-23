@@ -27,6 +27,7 @@ export const id = {
     motion: {
       pause: 'Jeda gerak latar',
       resume: 'Lanjutkan gerak latar',
+      short: 'Gerak latar',
     },
   },
   hero: {
@@ -85,16 +86,18 @@ export const id = {
   caseStudy: {
     back: 'Semua proyek',
     year: 'Tahun',
-    role: 'Peran',
     stack: 'Stack',
     problem: 'Masalah',
     work: 'Yang saya kerjakan',
+    outcome: 'Hasil',
+    contact: 'Punya pekerjaan serupa? Tulis ke saya',
     next: 'Proyek berikutnya',
   },
   notFound: {
     title: 'Halaman ini tidak ada',
     body: 'Alamat yang dibuka tidak mengarah ke halaman mana pun. Mungkin tautannya sudah berubah.',
     back: 'Kembali ke beranda',
+    projects: 'Lihat semua proyek',
   },
   common: {
     present: 'Sekarang',
@@ -145,7 +148,10 @@ export const id = {
       cvTitle: 'CV',
       cvLead:
         'CV dibuat dari data yang sama dengan situs, dalam bahasa yang sedang aktif.',
-      generateCv: 'Generate CV',
+      generateCv: 'Buat CV',
+      educationCount: 'pendidikan',
+      organizationCount: 'organisasi',
+      skillCount: 'kemampuan',
     },
     form: {
       save: 'Simpan',
@@ -157,11 +163,14 @@ export const id = {
       add: 'Tambah entri',
       remove: 'Hapus entri',
       entry: 'Entri',
+      newEntry: 'Entri baru',
       linesHint: 'Satu poin per baris.',
       paragraphsHint: 'Pisahkan paragraf dengan baris kosong.',
       monthHint: 'Pilih bulan dan tahun. Bila diketik: YYYY-MM.',
       endHint: 'Kosongkan bila masih berjalan.',
       startOptionalHint: 'Kosongkan bila belum pasti; periode tidak dicetak.',
+      optional: '(opsional)',
+      requiredNote: 'Semua kolom wajib diisi kecuali yang bertanda opsional.',
     },
     profile: {
       title: 'Profil & hero',
@@ -186,9 +195,12 @@ export const id = {
       year: 'Tahun',
       stack: 'Stack',
       stackHint: 'Pisahkan dengan koma. Kosongkan bila belum pasti.',
-      role: 'Peran',
+      summary: 'Ringkasan',
       problem: 'Masalah',
       work: 'Yang dikerjakan',
+      outcome: 'Hasil',
+      outcomeHint:
+        'Tampil sebagai section terakhir case study. Kosongkan bila belum ada; section disembunyikan.',
       notFound: 'Proyek ini tidak ditemukan.',
     },
     experience: {
@@ -237,13 +249,15 @@ export const id = {
       checkPrimary: 'Teks putih di atas primary',
       checkInk: 'Primary ink di atas latar terang',
       checkSoft: 'Primary soft di atas latar gelap',
-      pass: 'lolos',
+      pass: 'lolos (min 4.5:1)',
       fail: 'di bawah 4.5:1',
       preview: 'Pratinjau',
       light: 'Mode terang',
       dark: 'Mode gelap',
       sampleButton: 'Unduh CV',
       sampleLink: 'Baca case study',
+      reset: 'Kembalikan warna bawaan',
+      defaultHint: 'Bawaan: {hex}',
       glows:
         'Stop cahaya latar tidak dipakai untuk teks, jadi tidak dicek kontrasnya.',
     },

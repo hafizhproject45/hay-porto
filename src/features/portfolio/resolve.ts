@@ -13,9 +13,10 @@ export function resolveProject(source: ProjectSource, locale: Locale): Project {
     title: source.title[locale],
     year: source.year,
     stack: source.stack,
-    role: source.role[locale],
+    summary: source.summary[locale],
     problem: source.problem[locale],
     work: source.work[locale],
+    outcome: source.outcome[locale],
   };
 }
 

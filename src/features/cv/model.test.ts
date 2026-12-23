@@ -65,7 +65,7 @@ describe('buildCvModel', () => {
     const model = await modelFor('en');
     const experience = model.sections.find((s) => s.id === 'experience');
     const mbu = experience?.entries?.filter((entry) =>
-      entry.subtitle?.startsWith('PT. Mitra Berlian Unggas')
+      entry.subtitle?.startsWith('PT Mitra Berlian Unggas')
     );
     expect(mbu?.map((entry) => [entry.title, entry.period])).toEqual([
       ['Full Stack Developer', 'Mar 2025 \u2013 Present'],

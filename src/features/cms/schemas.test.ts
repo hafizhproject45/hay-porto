@@ -72,12 +72,14 @@ describe('projectSchema', () => {
     'title.en': 'Title',
     year: '2026',
     stack: ' Go, PostgreSQL ,',
-    'role.id': 'Peran',
-    'role.en': 'Role',
+    'summary.id': 'Ringkas',
+    'summary.en': 'Short',
     'problem.id': 'Masalah',
     'problem.en': 'Problem',
     'work.id': 'a\nb',
     'work.en': 'a\nb',
+    'outcome.id': '',
+    'outcome.en': '',
   };
 
   it('stack dipisah koma dan boleh kosong', () => {
@@ -87,6 +89,17 @@ describe('projectSchema', () => {
     expect(
       projectSchema.safeParse(fd({ ...base, stack: '' })).data?.stack
     ).toEqual([]);
+  });
+
+  it('hasil opsional, tapi paragraf ID dan EN harus sepasang', () => {
+    expect(projectSchema.safeParse(fd(base)).data?.outcome).toEqual({
+      id: [],
+      en: [],
+    });
+    const bad = projectSchema.safeParse(
+      fd({ ...base, 'outcome.id': 'Data dicatat sekali' })
+    );
+    expect(codes(bad)).toEqual({ 'outcome.en': 'lines' });
   });
 
   it('slug dan tahun divalidasi', () => {

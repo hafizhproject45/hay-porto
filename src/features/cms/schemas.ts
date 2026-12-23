@@ -27,6 +27,7 @@ const requiredLines = z.preprocess(
   splitLines,
   z.array(z.string()).min(1, 'required')
 );
+const paragraphs = z.preprocess(splitParagraphs, z.array(z.string()));
 const requiredParagraphs = z.preprocess(
   splitParagraphs,
   z.array(z.string()).min(1, 'required')
@@ -75,9 +76,15 @@ export const projectSchema = z.object({
         : [],
     z.array(z.string())
   ),
-  role: localized,
+  summary: localized,
   problem: z.object({ id: requiredParagraphs, en: requiredParagraphs }),
   work: z.object({ id: requiredLines, en: requiredLines }),
+  outcome: z
+    .object({ id: paragraphs, en: paragraphs })
+    .refine((outcome) => outcome.id.length === outcome.en.length, {
+      path: ['en'],
+      message: 'lines',
+    }),
 });
 
 const experienceEntry = z

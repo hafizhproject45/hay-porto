@@ -15,12 +15,12 @@ export const portfolioSource: PortfolioSource = {
     },
     about: {
       id: [
-        'Saya pengembang full stack di Bandung. Sejak 2025 saya bekerja di PT. Mitra Berlian Unggas, menyusun standar kerja backend dan membangun integrasi antara ERP perusahaan dan Odoo.',
+        'Saya pengembang full stack di Bandung. Sejak 2025 saya bekerja di PT Mitra Berlian Unggas, menyusun standar kerja backend dan membangun integrasi antara ERP perusahaan dan Odoo.',
         'Dasarnya saya dapat di SMK Negeri 4 Bandung, jurusan Software Engineering: dari aplikasi Android sampai desain dan pengembangan situs web. Sekarang saya melanjutkan kuliah di Universitas Teknologi Bandung.',
         'Sehari-hari, sebagian besar pekerjaan saya adalah menganalisis kebutuhan pengguna lalu mengubahnya menjadi sistem yang bisa mereka pakai. Saya senang terus belajar, baik dari proyek baru maupun pelatihan.',
       ],
       en: [
-        'I am a full stack developer in Bandung. Since 2025 I have worked at PT. Mitra Berlian Unggas, writing the backend working standards and building the integration between the company ERP and Odoo.',
+        'I am a full stack developer in Bandung. Since 2025 I have worked at PT Mitra Berlian Unggas, writing the backend working standards and building the integration between the company ERP and Odoo.',
         'My foundation comes from SMK Negeri 4 Bandung, where I studied Software Engineering: from Android apps to website design and development. I am now continuing my studies at Universitas Teknologi Bandung.',
         'Day to day, most of my work is analysing what users need and turning it into a system they can use. I like to keep learning, from new projects and from training alike.',
       ],
@@ -39,7 +39,7 @@ export const portfolioSource: PortfolioSource = {
       },
       year: 2026,
       stack: [],
-      role: {
+      summary: {
         id: 'Membangun integrasi data dari ERP internal ke Odoo untuk modul keuangan, pajak, dan akuntansi.',
         en: 'Built the data integration from the internal ERP to Odoo for finance, tax, and accounting.',
       },
@@ -63,13 +63,14 @@ export const portfolioSource: PortfolioSource = {
           'Turned the analysis into flows that users rely on in their daily work.',
         ],
       },
+      outcome: { id: [], en: [] },
     },
     {
       slug: 'standar-backend-mbu',
       title: { id: 'Standar backend MBU', en: 'MBU backend standards' },
       year: 2025,
       stack: [],
-      role: {
+      summary: {
         id: 'Memimpin penyusunan standar backend agar mengikuti praktik terbaik, komponennya bisa dipakai ulang, dan tim mudah bekerja bersama.',
         en: 'Led the backend standards so the codebase follows best practice, stays reusable, and is easy for the team to work on together.',
       },
@@ -93,12 +94,13 @@ export const portfolioSource: PortfolioSource = {
           'Wrote shared rules so team members can work in the same codebase with ease.',
         ],
       },
+      outcome: { id: [], en: [] },
     },
   ],
   experience: [
     {
       id: 'mbu-full-stack',
-      company: 'PT. Mitra Berlian Unggas',
+      company: 'PT Mitra Berlian Unggas',
       role: { id: 'Pengembang Full Stack', en: 'Full Stack Developer' },
       start: { year: 2025, month: 3 },
       end: null,
@@ -117,7 +119,7 @@ export const portfolioSource: PortfolioSource = {
     },
     {
       id: 'mbu-backend',
-      company: 'PT. Mitra Berlian Unggas',
+      company: 'PT Mitra Berlian Unggas',
       role: { id: 'Pengembang Backend', en: 'Backend Developer' },
       start: { year: 2025, month: 8 },
       end: null,
@@ -137,7 +139,7 @@ export const portfolioSource: PortfolioSource = {
     {
       id: 'vision-media-mobile',
       company: 'PT Vision Media Creative',
-      role: { id: 'Developer Mobile', en: 'Mobile Developer' },
+      role: { id: 'Pengembang Mobile', en: 'Mobile Developer' },
       start: { year: 2024, month: 5 },
       end: { year: 2024, month: 7 },
       points: {

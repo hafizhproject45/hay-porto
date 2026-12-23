@@ -18,9 +18,11 @@ export type ProjectSource = {
   year: number;
   /** Kosong selama stack belum dikonfirmasi pemilik; meta disembunyikan. */
   stack: string[];
-  role: Localized;
+  summary: Localized;
   problem: Localized<string[]>;
   work: Localized<string[]>;
+  /** Opsional; section Hasil disembunyikan bila kosong. */
+  outcome: Localized<string[]>;
 };
 
 export type ExperienceSource = {
@@ -87,9 +89,10 @@ export type Project = {
   title: string;
   year: number;
   stack: string[];
-  role: string;
+  summary: string;
   problem: string[];
   work: string[];
+  outcome: string[];
 };
 
 export type Experience = {

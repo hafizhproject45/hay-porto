@@ -14,7 +14,7 @@ export function ProjectRow({ project }: { project: Project }) {
           {project.title}
         </h3>
         <div className='flex flex-col gap-2 md:col-span-5'>
-          <p className='text-body-sm text-muted'>{project.role}</p>
+          <p className='text-body-sm text-muted'>{project.summary}</p>
           {project.stack.length > 0 ? (
             <MetaText>{project.stack.join(', ')}</MetaText>
           ) : null}

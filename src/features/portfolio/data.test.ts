@@ -38,7 +38,7 @@ describe('data mock portofolio', () => {
   it('riwayat MBU ditulis dua baris seperti di CV', async () => {
     const { experience } = await getPortfolio('id');
     const mbu = experience.filter(
-      (e) => e.company === 'PT. Mitra Berlian Unggas'
+      (e) => e.company === 'PT Mitra Berlian Unggas'
     );
     expect(mbu.map((e) => [e.role, e.period])).toEqual([
       ['Pengembang Full Stack', 'Mar 2025 \u2013 Sekarang'],

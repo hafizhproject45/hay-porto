@@ -86,7 +86,10 @@ export function buildCvModel(
           project.title,
           project.stack.length > 0 ? project.stack.join(', ') : null,
           String(project.year),
-          project.work.length > 0 ? project.work : [project.role]
+          [
+            ...(project.work.length > 0 ? project.work : [project.summary]),
+            ...project.outcome,
+          ]
         )
       ),
     },
