@@ -94,7 +94,7 @@ export async function HomeView() {
           </SectionHeading>
           <ListState
             loading={t.common.loading}
-            error={t.experience.error}
+            error={t.education.error}
             retry={t.common.retry}
           >
             <EducationList locale={locale} t={t.education} />
@@ -106,7 +106,7 @@ export async function HomeView() {
           </SectionHeading>
           <ListState
             loading={t.common.loading}
-            error={t.experience.error}
+            error={t.organizations.error}
             retry={t.common.retry}
           >
             <OrganizationList locale={locale} t={t.organizations} />
@@ -120,7 +120,7 @@ export async function HomeView() {
         <SectionHeading id='kemampuan-title'>{t.skills.title}</SectionHeading>
         <ListState
           loading={t.common.loading}
-          error={t.experience.error}
+          error={t.skills.error}
           retry={t.common.retry}
         >
           <SkillList locale={locale} t={t.skills} />

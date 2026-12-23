@@ -22,7 +22,7 @@ export function Contact({
     >
       <Glow
         variant='halo'
-        className='top-[10%] -right-[10%] h-[70%] w-[60%] lg:right-[2%] lg:w-[36%]'
+        className='-bottom-[12%] -left-[18%] h-[42%] w-[70%] lg:-left-[10%] lg:w-[38%]'
       />
       <div className='relative grid gap-12 lg:grid-cols-12 lg:gap-x-6'>
         <div className='lg:col-span-7'>

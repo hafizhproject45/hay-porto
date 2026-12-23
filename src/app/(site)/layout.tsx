@@ -4,7 +4,7 @@ import { SiteHeader } from '@/features/portfolio/server';
 
 export default function SiteLayout({ children }: LayoutProps<'/'>) {
   return (
-    <div className='relative isolate flex min-h-dvh flex-col'>
+    <div className='relative isolate flex min-h-dvh flex-col overflow-x-clip'>
       <AmbientGlow />
       <Suspense fallback={<HeaderFrame skipLabel='Langsung ke isi' />}>
         <SiteHeader />

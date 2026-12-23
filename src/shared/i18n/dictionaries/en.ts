@@ -12,7 +12,7 @@ export const en: Dictionary = {
     home: 'Home',
     about: 'About',
     projects: 'Projects',
-    experience: 'Experience',
+    experience: 'Work history',
     contact: 'Contact',
     menu: 'Open menu',
     closeMenu: 'Close menu',
@@ -59,14 +59,18 @@ export const en: Dictionary = {
   education: {
     title: 'Education',
     empty: 'Education has not been filled in yet.',
+    error: 'Education failed to load. Reload the page to try again.',
   },
   organizations: {
     title: 'Organizations',
     empty: 'Organization experience has not been filled in yet.',
+    error:
+      'Organization experience failed to load. Reload the page to try again.',
   },
   skills: {
     title: 'Skills',
     empty: 'Skills have not been filled in yet.',
+    error: 'Skills failed to load. Reload the page to try again.',
   },
   contact: {
     title: "Let's talk",

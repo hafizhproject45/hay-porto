@@ -25,9 +25,9 @@ export function Hero({
   return (
     <section
       aria-labelledby='hero-name'
-      className='page-container grid items-center gap-y-8 pb-16 lg:min-h-[calc(100svh-72px)] lg:grid-cols-12 lg:gap-x-6 lg:pb-0'
+      className='page-container grid items-center gap-y-8 pb-16 md:grid-cols-12 md:gap-x-6 md:pb-0 lg:min-h-[calc(100svh-72px)]'
     >
-      <div className='relative order-2 lg:order-1 lg:col-span-6 lg:py-16'>
+      <div className='relative order-2 md:order-1 md:col-span-7 md:py-16 lg:col-span-6'>
         <h1 id='hero-name' className='type-display text-ink'>
           {nameLines.map((line, index) => (
             <span
@@ -51,10 +51,10 @@ export function Hero({
         </div>
       </div>
 
-      <div className='relative order-1 -mx-6 h-[55svh] overflow-hidden md:-mx-10 lg:order-2 lg:col-span-6 lg:mx-0 lg:-mr-16 lg:h-auto lg:self-end lg:overflow-visible'>
+      <div className='relative order-1 -mx-6 h-[55svh] overflow-hidden md:order-2 md:col-span-5 md:mx-0 md:-mr-10 md:h-auto md:self-end md:overflow-visible lg:col-span-6 lg:-mr-16'>
         <Glow
           variant='halo'
-          className='inset-x-[8%] top-[6%] bottom-[18%] lg:inset-x-[4%]'
+          className='inset-x-[8%] top-[6%] bottom-[18%] md:inset-x-[4%]'
         />
         <Parallax className='relative h-full [mask-image:linear-gradient(to_bottom,black_72%,transparent)]'>
           <Image
@@ -65,8 +65,8 @@ export function Hero({
             loading='eager'
             fetchPriority='high'
             preload
-            sizes='(min-width: 1024px) 50vw, 100vw'
-            className='mx-auto h-full w-auto max-w-none object-cover object-top grayscale lg:h-auto lg:w-full lg:max-w-[620px]'
+            sizes='(min-width: 1024px) 50vw, (min-width: 768px) 42vw, 100vw'
+            className='mx-auto h-full w-auto max-w-none object-cover object-top grayscale md:h-auto md:w-full md:max-w-[620px]'
           />
         </Parallax>
       </div>

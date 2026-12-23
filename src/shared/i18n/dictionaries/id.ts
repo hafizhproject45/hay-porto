@@ -10,7 +10,7 @@ export const id = {
     home: 'Beranda',
     about: 'Tentang',
     projects: 'Proyek',
-    experience: 'Pengalaman',
+    experience: 'Riwayat kerja',
     contact: 'Kontak',
     menu: 'Buka menu',
     closeMenu: 'Tutup menu',
@@ -57,14 +57,20 @@ export const id = {
   education: {
     title: 'Pendidikan',
     empty: 'Data pendidikan belum diisi.',
+    error:
+      'Data pendidikan gagal dimuat. Muat ulang halaman untuk mencoba lagi.',
   },
   organizations: {
     title: 'Organisasi',
     empty: 'Pengalaman organisasi belum diisi.',
+    error:
+      'Pengalaman organisasi gagal dimuat. Muat ulang halaman untuk mencoba lagi.',
   },
   skills: {
     title: 'Kemampuan',
     empty: 'Daftar kemampuan belum diisi.',
+    error:
+      'Daftar kemampuan gagal dimuat. Muat ulang halaman untuk mencoba lagi.',
   },
   contact: {
     title: 'Mari bicara',

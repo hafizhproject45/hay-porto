@@ -88,7 +88,9 @@ export async function SkillList({
   return (
     <ul className='mt-8 flex flex-wrap gap-x-8 gap-y-3 font-display text-h2 text-ink [font-variation-settings:"opsz"_48,"SOFT"_30]'>
       {skills.map((skill) => (
-        <li key={skill}>{skill}</li>
+        <li key={skill} className='text-balance'>
+          {skill}
+        </li>
       ))}
     </ul>
   );
