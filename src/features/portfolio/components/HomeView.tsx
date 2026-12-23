@@ -5,6 +5,7 @@ import { StatusText } from '@/shared/ui/StatusText';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 import { getPortfolio } from '../queries';
 import { About } from './About';
+import { ExperienceList } from './Experience';
 import { Hero } from './Hero';
 import { ProjectList } from './ProjectIndex';
 import { SectionHeading } from './SectionHeading';
@@ -61,6 +62,26 @@ export async function HomeView() {
             retry={t.common.retry}
           >
             <ProjectList locale={locale} t={t.projects} />
+          </ListState>
+        </div>
+      </section>
+      <section
+        id='pengalaman'
+        aria-labelledby='pengalaman-title'
+        className='page-container grid gap-10 py-16 lg:grid-cols-12 lg:gap-x-6 lg:py-section'
+      >
+        <div className='lg:col-span-4'>
+          <SectionHeading id='pengalaman-title' className='lg:sticky lg:top-28'>
+            {t.experience.title}
+          </SectionHeading>
+        </div>
+        <div className='lg:col-span-8'>
+          <ListState
+            loading={t.experience.loading}
+            error={t.experience.error}
+            retry={t.common.retry}
+          >
+            <ExperienceList locale={locale} t={t.experience} />
           </ListState>
         </div>
       </section>
