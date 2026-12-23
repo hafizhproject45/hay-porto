@@ -1,3 +1,5 @@
+import { DashboardView } from '@/features/cms/server';
+
 export default function DashboardPage() {
-  return <main id='isi' className='page-container py-16' />;
+  return <DashboardView />;
 }
