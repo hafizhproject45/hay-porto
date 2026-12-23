@@ -93,6 +93,7 @@ export const id = {
   common: {
     present: 'Sekarang',
     loading: 'Memuat',
+    retry: 'Coba lagi',
   },
   cv: {
     summary: 'Ringkasan',

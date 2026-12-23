@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { cache } from 'react';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 import { portfolioSource } from './data';
 import { resolvePortfolio, resolveProject } from './resolve';
@@ -7,13 +8,14 @@ import type { Locale } from '@/shared/i18n/locale';
 import type { Portfolio, Project } from './types';
 
 // Async walau membaca mock, supaya pemanggil tidak berubah saat sumbernya DB.
-export async function getPortfolio(locale: Locale): Promise<Portfolio> {
-  return resolvePortfolio(
+// cache(): beberapa section memanggilnya sendiri-sendiri dalam satu request.
+export const getPortfolio = cache(async (locale: Locale): Promise<Portfolio> =>
+  resolvePortfolio(
     portfolioSource,
     locale,
     getDictionary(locale).common.present
-  );
-}
+  )
+);
 
 export async function getProject(
   slug: string,

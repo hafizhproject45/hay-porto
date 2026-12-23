@@ -24,7 +24,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: preferenceScript }} />
       </head>
-      <body className='bg-background text-ink antialiased'>{children}</body>
+      <body className='text-ink antialiased'>{children}</body>
     </html>
   );
 }

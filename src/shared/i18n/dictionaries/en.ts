@@ -95,6 +95,7 @@ export const en: Dictionary = {
   common: {
     present: 'Present',
     loading: 'Loading',
+    retry: 'Try again',
   },
   cv: {
     summary: 'Summary',

@@ -286,6 +286,41 @@
   mix-blend-mode: overlay;
 }
 
+/* Grid DESIGN.md: konten maks 1240px, margin samping 24/40/64px. */
+@utility page-container {
+  --page-margin: 24px;
+  width: 100%;
+  max-width: calc(1240px + var(--page-margin) * 2);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+
+  @media (width >= 48rem) {
+    --page-margin: 40px;
+  }
+  @media (width >= 64rem) {
+    --page-margin: 64px;
+  }
+}
+
+/* Cahaya bergeser posisi dan hue mengikuti scroll (progressive enhancement). */
+@supports (animation-timeline: scroll()) {
+  .glow-scroll {
+    animation: glow-scroll linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes glow-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+    filter: hue-rotate(0deg);
+  }
+  to {
+    transform: translate3d(-6%, 8%, 0);
+    filter: hue-rotate(-18deg);
+  }
+}
+
 /* Tombol jeda gerak di nav menghentikan cahaya ambient (R-39). */
 [data-motion='paused'] .motion-drift {
   animation-play-state: paused;
@@ -302,7 +337,8 @@
     scroll-behavior: auto !important;
   }
 
-  .motion-drift {
+  .motion-drift,
+  .glow-scroll {
     animation: none !important;
   }
 }
