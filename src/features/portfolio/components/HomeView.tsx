@@ -5,6 +5,7 @@ import { StatusText } from '@/shared/ui/StatusText';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 import { getPortfolio } from '../queries';
 import { About } from './About';
+import { EducationList, OrganizationList, SkillList } from './Background';
 import { ExperienceList } from './Experience';
 import { Hero } from './Hero';
 import { ProjectList } from './ProjectIndex';
@@ -84,6 +85,45 @@ export async function HomeView() {
             <ExperienceList locale={locale} t={t.experience} />
           </ListState>
         </div>
+      </section>
+      <div className='page-container grid gap-16 py-16 md:grid-cols-2 md:gap-x-6 lg:py-section'>
+        <section aria-labelledby='pendidikan-title'>
+          <SectionHeading id='pendidikan-title'>
+            {t.education.title}
+          </SectionHeading>
+          <ListState
+            loading={t.common.loading}
+            error={t.experience.error}
+            retry={t.common.retry}
+          >
+            <EducationList locale={locale} t={t.education} />
+          </ListState>
+        </section>
+        <section aria-labelledby='organisasi-title'>
+          <SectionHeading id='organisasi-title'>
+            {t.organizations.title}
+          </SectionHeading>
+          <ListState
+            loading={t.common.loading}
+            error={t.experience.error}
+            retry={t.common.retry}
+          >
+            <OrganizationList locale={locale} t={t.organizations} />
+          </ListState>
+        </section>
+      </div>
+      <section
+        aria-labelledby='kemampuan-title'
+        className='page-container pb-16 lg:pb-section'
+      >
+        <SectionHeading id='kemampuan-title'>{t.skills.title}</SectionHeading>
+        <ListState
+          loading={t.common.loading}
+          error={t.experience.error}
+          retry={t.common.retry}
+        >
+          <SkillList locale={locale} t={t.skills} />
+        </ListState>
       </section>
     </>
   );
