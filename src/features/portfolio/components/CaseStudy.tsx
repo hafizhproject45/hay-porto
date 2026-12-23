@@ -1,0 +1,107 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ArrowLeft } from 'lucide-react';
+import { getLocale } from '@/features/preferences/server';
+import { MetaText } from '@/shared/ui/MetaText';
+import { textLinkClass } from '@/shared/ui/TextLink';
+import { getDictionary } from '@/shared/i18n/get-dictionary';
+import { cn } from '@/shared/lib/cn';
+import { getPortfolio, getProject } from '../queries';
+
+export async function CaseStudyView({ slug }: { slug: string }) {
+  const locale = await getLocale();
+  const project = await getProject(slug, locale);
+  if (!project) notFound();
+
+  const t = getDictionary(locale).caseStudy;
+  const { projects } = await getPortfolio(locale);
+  const index = projects.findIndex((item) => item.slug === project.slug);
+  const next =
+    projects.length > 1 ? projects[(index + 1) % projects.length] : null;
+
+  return (
+    <article className='page-container animate-fade pt-12 pb-16 lg:pt-20 lg:pb-section'>
+      <Link
+        href='/#proyek'
+        className='inline-flex min-h-11 items-center gap-2 text-label font-medium text-muted transition-colors duration-150 hover:text-ink'
+      >
+        <ArrowLeft aria-hidden='true' className='size-4' strokeWidth={1.75} />
+        {t.back}
+      </Link>
+
+      <header className='mt-10 grid gap-10 lg:grid-cols-12 lg:gap-x-6'>
+        <h1 className='max-w-[20ch] type-h1 text-balance text-ink lg:col-span-8'>
+          {project.title}
+        </h1>
+        <dl className='flex flex-col gap-5 lg:col-span-4 lg:pt-3'>
+          <div>
+            <dt>
+              <MetaText>{t.year}</MetaText>
+            </dt>
+            <dd className='mt-1 text-ink'>{project.year}</dd>
+          </div>
+          <div>
+            <dt>
+              <MetaText>{t.role}</MetaText>
+            </dt>
+            <dd className='mt-1 text-ink'>{project.role}</dd>
+          </div>
+          {project.stack.length > 0 ? (
+            <div>
+              <dt>
+                <MetaText>{t.stack}</MetaText>
+              </dt>
+              <dd className='mt-1 text-ink'>{project.stack.join(', ')}</dd>
+            </div>
+          ) : null}
+        </dl>
+      </header>
+
+      <div className='mt-16 max-w-[68ch] border-t border-line pt-12'>
+        <section aria-labelledby='masalah'>
+          <h2 id='masalah' className='type-h2 text-ink'>
+            {t.problem}
+          </h2>
+          <div className='mt-6 flex flex-col gap-5 text-body-lg text-ink'>
+            {project.problem.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby='pekerjaan' className='mt-16'>
+          <h2 id='pekerjaan' className='type-h2 text-ink'>
+            {t.work}
+          </h2>
+          <ol className='mt-6 flex list-decimal flex-col gap-4 pl-6 text-body-lg text-ink marker:font-mono marker:text-[0.875rem] marker:text-muted'>
+            {project.work.map((item) => (
+              <li key={item} className='pl-2'>
+                {item}
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+
+      {next ? (
+        <nav
+          aria-label={t.next}
+          className='mt-20 flex flex-col gap-2 border-t border-line pt-10'
+        >
+          <MetaText>{t.next}</MetaText>
+          <Link
+            href={`/proyek/${next.slug}`}
+            className={cn(textLinkClass, 'text-h3 font-semibold')}
+          >
+            {next.title}
+          </Link>
+        </nav>
+      ) : null}
+    </article>
+  );
+}
+
+export async function caseStudyTitle(slug: string): Promise<string | null> {
+  const project = await getProject(slug, await getLocale());
+  return project?.title ?? null;
+}
