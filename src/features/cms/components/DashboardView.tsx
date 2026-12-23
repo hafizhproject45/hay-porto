@@ -31,10 +31,11 @@ export async function DashboardView() {
     {
       href: '/cms/latar-belakang',
       label: t.cms.nav.background,
-      count:
-        portfolio.education.length +
-        portfolio.organizations.length +
-        portfolio.skills.length,
+      detail: [
+        `${portfolio.education.length} ${t.cms.dashboard.educationCount}`,
+        `${portfolio.organizations.length} ${t.cms.dashboard.organizationCount}`,
+        `${portfolio.skills.length} ${t.cms.dashboard.skillCount}`,
+      ].join(' \u00b7 '),
     },
     {
       href: '/cms/kontak',

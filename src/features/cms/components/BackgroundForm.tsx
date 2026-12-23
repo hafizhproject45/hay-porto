@@ -53,6 +53,7 @@ export function BackgroundForm({
           initial={education}
           blank={blankEducation}
           labels={t.form}
+          summary={(entry) => entry.school}
           render={(entry, index) => {
             const base = `education.${index}`;
             return (
@@ -71,14 +72,14 @@ export function BackgroundForm({
                 <div className='grid gap-4 md:grid-cols-2'>
                   <CmsField
                     name={`${base}.start`}
-                    label={b.start}
+                    label={`${b.start} ${t.form.optional}`}
                     type='month'
                     hint={t.form.startOptionalHint}
                     defaultValue={toMonthValue(entry.start)}
                   />
                   <CmsField
                     name={`${base}.end`}
-                    label={b.end}
+                    label={`${b.end} ${t.form.optional}`}
                     type='month'
                     hint={t.form.endHint}
                     defaultValue={toMonthValue(entry.end)}
@@ -86,7 +87,7 @@ export function BackgroundForm({
                 </div>
                 <BilingualField
                   name={`${base}.points`}
-                  label={b.points}
+                  label={`${b.points} ${t.form.optional}`}
                   hint={t.form.linesHint}
                   defaults={{
                     id: joinLines(entry.points.id),
@@ -107,6 +108,11 @@ export function BackgroundForm({
           initial={organizations}
           blank={blankOrganization}
           labels={t.form}
+          summary={(entry) =>
+            [entry.role.id, entry.organization.id]
+              .filter(Boolean)
+              .join(' \u00b7 ')
+          }
           render={(entry, index) => {
             const base = `organizations.${index}`;
             return (
@@ -135,7 +141,7 @@ export function BackgroundForm({
                   />
                   <CmsField
                     name={`${base}.end`}
-                    label={b.end}
+                    label={`${b.end} ${t.form.optional}`}
                     type='month'
                     hint={t.form.endHint}
                     defaultValue={toMonthValue(entry.end)}
@@ -143,7 +149,7 @@ export function BackgroundForm({
                 </div>
                 <BilingualField
                   name={`${base}.points`}
-                  label={b.points}
+                  label={`${b.points} ${t.form.optional}`}
                   hint={t.form.linesHint}
                   defaults={{
                     id: joinLines(entry.points.id),

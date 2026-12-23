@@ -10,7 +10,7 @@ const base =
 const variants: Record<Variant, string> = {
   primary: 'bg-action text-on-action hover:bg-action-hover',
   secondary:
-    'border border-line bg-surface text-ink hover:border-accent hover:text-accent',
+    'border border-line bg-surface text-ink hover:border-accent hover:text-accent dark:border-muted/60',
 };
 
 export function buttonClass(variant: Variant = 'primary', className?: string) {

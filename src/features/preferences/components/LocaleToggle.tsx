@@ -48,7 +48,8 @@ export function LocaleToggle({
           className={cn(
             'h-11 min-w-11 rounded-[8px] px-2 font-mono text-meta text-muted transition-colors duration-150',
             'hover:text-ink active:bg-line',
-            current === option.value && 'bg-surface text-ink'
+            current === option.value &&
+              'bg-surface text-ink ring-1 ring-ink ring-inset'
           )}
         >
           {option.short}

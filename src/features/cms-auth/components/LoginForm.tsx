@@ -11,9 +11,7 @@ export function LoginForm({ t }: { t: Dictionary['cms']['login'] }) {
 
   return (
     <form action={formAction} className='flex flex-col gap-6'>
-      <p className='rounded-sm border border-line px-4 py-3 text-body-sm text-muted'>
-        {t.notice}
-      </p>
+      <p className='text-body-sm text-muted'>{t.notice}</p>
       <Field
         label={t.email}
         name='email'

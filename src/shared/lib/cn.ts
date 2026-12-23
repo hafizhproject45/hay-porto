@@ -16,6 +16,7 @@ const twMerge = extendTailwindMerge({
         'body-sm',
         'label',
         'meta',
+        'wordmark',
       ],
       spacing: ['section', 'moment'],
     },

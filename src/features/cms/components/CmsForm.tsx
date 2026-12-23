@@ -98,6 +98,9 @@ export function CmsForm({
         noValidate
         className={cn('flex flex-col gap-10', className)}
       >
+        <p className='-mt-6 text-body-sm text-muted'>
+          {text.form.requiredNote}
+        </p>
         {children}
         <div className='sticky bottom-0 -mx-6 flex flex-wrap items-center gap-4 border-t border-line bg-background px-6 py-4 lg:-mx-10 lg:px-10'>
           <Button type='submit' disabled={pending} aria-busy={pending}>

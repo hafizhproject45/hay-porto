@@ -17,12 +17,15 @@ function Timeline({ entries, empty }: { entries: Entry[]; empty: string }) {
   return (
     <ol className='mt-8 flex flex-col gap-8'>
       {entries.map((entry) => (
-        <li key={entry.id} className='flex flex-col gap-1'>
-          {entry.period ? <MetaText>{entry.period}</MetaText> : null}
+        <li key={entry.id} className='flex flex-col'>
+          {/* Urutan sama dengan Riwayat kerja: judul, subjudul, lalu periode. */}
           <h3 className='text-h3 font-semibold text-ink'>{entry.title}</h3>
-          <p className='text-body text-muted'>{entry.subtitle}</p>
+          <p className='mt-1 text-body text-muted'>{entry.subtitle}</p>
+          {entry.period ? (
+            <MetaText className='mt-2 block'>{entry.period}</MetaText>
+          ) : null}
           {entry.points.map((point) => (
-            <p key={point} className='text-body-sm text-muted'>
+            <p key={point} className='mt-2 text-body-sm text-muted'>
               {point}
             </p>
           ))}
@@ -86,10 +89,15 @@ export async function SkillList({
   const { skills } = await getPortfolio(locale);
   if (skills.length === 0) return <StatusText>{t.empty}</StatusText>;
   return (
-    <ul className='mt-8 flex flex-wrap gap-x-8 gap-y-3 font-display text-h2 text-ink [font-variation-settings:"opsz"_48,"SOFT"_30]'>
-      {skills.map((skill) => (
-        <li key={skill} className='text-balance'>
+    <ul className='mt-8 flex max-w-[68ch] flex-wrap gap-y-2 text-body-lg text-ink'>
+      {skills.map((skill, index) => (
+        <li key={skill} className='whitespace-nowrap'>
           {skill}
+          {index < skills.length - 1 ? (
+            <span aria-hidden='true' className='px-3 text-muted'>
+              &middot;
+            </span>
+          ) : null}
         </li>
       ))}
     </ul>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Button } from '@/shared/ui/Button';
 import { cn } from '@/shared/lib/cn';
 import {
   BRAND_COLOR_KEYS,
@@ -21,11 +22,13 @@ function ColorField({
   name,
   label,
   value,
+  hint,
   onChange,
 }: {
   name: BrandColorKey;
   label: string;
   value: string;
+  hint: string;
   onChange: (value: string) => void;
 }) {
   const error = useFieldError(name);
@@ -49,10 +52,13 @@ function ColorField({
           spellCheck={false}
           autoComplete='off'
           aria-invalid={error ? true : undefined}
-          aria-describedby={error ? `${id}-error` : undefined}
+          aria-describedby={cn(`${id}-hint`, error && `${id}-error`)}
           className='h-12 w-full rounded-sm border border-muted/70 bg-surface px-4 font-mono text-body text-ink uppercase transition-colors duration-150 hover:border-ink focus-visible:border-accent aria-invalid:border-danger'
         />
       </div>
+      <p id={`${id}-hint`} className='text-body-sm text-muted'>
+        {hint}
+      </p>
       {error ? (
         <p id={`${id}-error`} className='text-body-sm text-danger'>
           {error}
@@ -92,13 +98,22 @@ export function BrandColorForm({ t }: { t: Dictionary['cms'] }) {
             name={key}
             label={labels[key]}
             value={colors[key]}
+            hint={b.defaultHint.replace('{hex}', DEFAULT_BRAND_COLORS[key])}
             onChange={(value) =>
               setColors((current) => ({ ...current, [key]: value }))
             }
           />
         ))}
       </div>
-      <p className='-mt-4 text-body-sm text-muted'>{b.glows}</p>
+      <div className='-mt-4 flex flex-wrap items-center justify-between gap-4'>
+        <p className='max-w-[60ch] text-body-sm text-muted'>{b.glows}</p>
+        <Button
+          variant='secondary'
+          onClick={() => setColors(DEFAULT_BRAND_COLORS)}
+        >
+          {b.reset}
+        </Button>
+      </div>
 
       <FormSection title={b.checks}>
         <ul aria-live='polite' className='flex flex-col'>

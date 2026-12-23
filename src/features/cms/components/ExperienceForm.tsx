@@ -33,6 +33,9 @@ export function ExperienceForm({
         initial={entries}
         blank={blank}
         labels={t.form}
+        summary={(entry) =>
+          [entry.role.id, entry.company].filter(Boolean).join(' \u00b7 ')
+        }
         render={(entry, index) => {
           const base = `entries.${index}`;
           return (
@@ -60,7 +63,7 @@ export function ExperienceForm({
                 />
                 <CmsField
                   name={`${base}.end`}
-                  label={t.experience.end}
+                  label={`${t.experience.end} ${t.form.optional}`}
                   type='month'
                   hint={t.form.endHint}
                   defaultValue={toMonthValue(entry.end)}
@@ -68,7 +71,7 @@ export function ExperienceForm({
               </div>
               <BilingualField
                 name={`${base}.points`}
-                label={t.experience.points}
+                label={`${t.experience.points} ${t.form.optional}`}
                 hint={t.form.linesHint}
                 defaults={{
                   id: joinLines(entry.points.id),

@@ -39,11 +39,13 @@ export function Hero({
             </span>
           ))}
         </h1>
-        <p className='mt-8 text-h3 font-semibold text-ink'>{profile.role}</p>
+        <p className='mt-6 text-h3 font-semibold text-ink md:mt-8'>
+          {profile.role}
+        </p>
         <p className='mt-3 max-w-[36ch] text-body-lg text-muted'>
           {profile.headline}
         </p>
-        <div className='mt-10 flex flex-wrap gap-3'>
+        <div className='mt-8 flex flex-wrap gap-3 md:mt-10'>
           <a
             href={`mailto:${contact.email}`}
             className={buttonClass('primary')}
@@ -57,7 +59,7 @@ export function Hero({
         </div>
       </div>
 
-      <div className='relative order-1 -mx-6 h-[55svh] overflow-hidden md:order-2 md:col-span-5 md:mx-0 md:-mr-10 md:h-auto md:self-end md:overflow-visible lg:col-span-6 lg:-mr-16'>
+      <div className='relative order-1 -mx-6 h-[34svh] overflow-hidden md:order-2 md:col-span-5 md:mx-0 md:-mr-10 md:h-auto md:self-end md:overflow-visible lg:col-span-6 lg:-mr-16'>
         <Glow
           variant='halo'
           className='inset-x-[8%] top-[6%] bottom-[18%] md:inset-x-[4%]'

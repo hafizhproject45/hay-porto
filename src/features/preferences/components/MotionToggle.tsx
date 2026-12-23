@@ -7,7 +7,11 @@ import { applyRootAttribute } from '@/shared/lib/preferences';
 import { setMotion } from '../actions';
 import type { Motion } from '@/shared/lib/preferences';
 
-export type MotionToggleLabels = { pause: string; resume: string };
+export type MotionToggleLabels = {
+  pause: string;
+  resume: string;
+  short: string;
+};
 
 export function MotionToggle({
   value,
@@ -36,9 +40,9 @@ export function MotionToggle({
       title={label}
       onClick={toggle}
       className={cn(
-        'grid size-11 place-items-center rounded-sm border border-line text-muted transition-colors duration-150',
-        'hover:text-ink active:bg-line',
-        paused && 'text-ink'
+        'inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-sm border border-line px-3 text-muted transition-colors duration-150',
+        'hover:border-accent hover:text-ink active:bg-line',
+        paused && 'text-ink ring-1 ring-ink ring-inset'
       )}
     >
       {paused ? (
@@ -46,6 +50,9 @@ export function MotionToggle({
       ) : (
         <Pause aria-hidden='true' className='size-[18px]' strokeWidth={1.75} />
       )}
+      <span className='hidden text-label font-medium xl:inline'>
+        {labels.short}
+      </span>
     </button>
   );
 }
