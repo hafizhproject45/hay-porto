@@ -5,6 +5,9 @@ export const LOCKED_NEUTRALS = {
   onPrimary: '#FFFFFF',
   background: '#F6F5FA',
   backgroundDark: '#0F1014',
+  ink: '#15131C',
+  inkDark: '#F1F0F5',
+  lineDark: '#2A2B33',
 } as const;
 
 export const BRAND_COLOR_KEYS = [

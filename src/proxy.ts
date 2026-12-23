@@ -11,7 +11,11 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Optimistic check saja: layout panel CMS membaca cookie lagi di server.
-  if (isCmsPath(pathname)) {
+  // POST Server Action dilewatkan: redirect HTML akan merusak respons RSC,
+  // dan action sendiri menolak tanpa sesi.
+  const isServerAction =
+    request.method === 'POST' && request.headers.has('next-action');
+  if (isCmsPath(pathname) && !isServerAction) {
     const signedIn = request.cookies.has(CMS_COOKIE);
     const onLogin = pathname === CMS_LOGIN;
     if (!signedIn && !onLogin) {

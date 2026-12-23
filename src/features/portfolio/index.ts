@@ -11,4 +11,12 @@ export type {
   Portfolio,
   Profile,
   Project,
+  PortfolioSource,
+  ProjectSource,
+  ExperienceSource,
+  EducationSource,
+  OrganizationSource,
+  ContactSource,
+  ProfileSource,
+  Localized,
 } from './types';

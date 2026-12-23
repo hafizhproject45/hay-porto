@@ -45,6 +45,16 @@ describe('proxy guard /cms', () => {
     expect(response.headers.get('location')).toBe('http://localhost:3000/cms');
   });
 
+  it('POST Server Action tanpa cookie tidak di-redirect; action yang menolak', async () => {
+    const actionRequest = new NextRequest('http://localhost:3000/cms/kontak', {
+      method: 'POST',
+      headers: { 'next-action': 'abc123' },
+    });
+    const response = await proxy(actionRequest);
+    expect(response.status).toBe(200);
+    expect(updateSession).toHaveBeenCalledTimes(1);
+  });
+
   it.each(['/', '/proyek/standar-backend-mbu', '/cv', '/cmsx'])(
     'route publik %s tidak tersentuh guard',
     async (path) => {

@@ -39,7 +39,11 @@ export function Field(props: InputFieldProps | TextareaFieldProps) {
           id={id}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className={cn(control, 'min-h-28 py-3', className?.control)}
+          className={cn(
+            control,
+            'field-sizing-content min-h-28 py-3',
+            className?.control
+          )}
         />
       ) : (
         <input

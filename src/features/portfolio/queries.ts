@@ -5,7 +5,7 @@ import { getDictionary } from '@/shared/i18n/get-dictionary';
 import { portfolioSource } from './data';
 import { resolvePortfolio, resolveProject } from './resolve';
 import type { Locale } from '@/shared/i18n/locale';
-import type { Portfolio, Project } from './types';
+import type { Portfolio, PortfolioSource, Project } from './types';
 
 // Async walau membaca mock, supaya pemanggil tidak berubah saat sumbernya DB.
 // cache(): beberapa section memanggilnya sendiri-sendiri dalam satu request.
@@ -23,6 +23,11 @@ export async function getProject(
 ): Promise<Project | null> {
   const source = portfolioSource.projects.find((item) => item.slug === slug);
   return source ? resolveProject(source, locale) : null;
+}
+
+/** Data dua bahasa apa adanya, untuk nilai awal form CMS. */
+export async function getPortfolioSource(): Promise<PortfolioSource> {
+  return portfolioSource;
 }
 
 export async function listProjectSlugs(): Promise<string[]> {
