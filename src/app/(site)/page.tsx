@@ -1,3 +1,13 @@
+import { Suspense } from 'react';
+import { HeroFallback } from '@/features/portfolio';
+import { HomeView } from '@/features/portfolio/server';
+
 export default function HomePage() {
-  return <main id='isi' className='page-container min-h-[60vh] py-20' />;
+  return (
+    <main id='isi'>
+      <Suspense fallback={<HeroFallback />}>
+        <HomeView />
+      </Suspense>
+    </main>
+  );
 }

@@ -1,0 +1,89 @@
+import Image from 'next/image';
+import { ButtonLink } from '@/shared/ui/Button';
+import { Glow } from '@/shared/ui/Glow';
+import { Parallax } from './Parallax';
+import type { Dictionary } from '@/shared/i18n/get-dictionary';
+import type { Contact, Profile } from '../types';
+
+const portrait = {
+  src: '/images/profile/hafizh-portrait-closeup.png',
+  width: 785,
+  height: 981,
+};
+
+export function Hero({
+  profile,
+  contact,
+  t,
+}: {
+  profile: Profile;
+  contact: Contact;
+  t: Dictionary['hero'];
+}) {
+  const nameLines = profile.name.split(' ');
+
+  return (
+    <section
+      aria-labelledby='hero-name'
+      className='page-container grid items-center gap-y-8 pb-16 lg:min-h-[calc(100svh-72px)] lg:grid-cols-12 lg:gap-x-6 lg:pb-0'
+    >
+      <div className='relative order-2 lg:order-1 lg:col-span-6 lg:py-16'>
+        <h1 id='hero-name' className='type-display text-ink'>
+          {nameLines.map((line, index) => (
+            <span
+              key={line}
+              className='block animate-rise'
+              style={{ animationDelay: `${index * 110}ms` }}
+            >
+              {line}
+            </span>
+          ))}
+        </h1>
+        <p className='mt-8 text-h3 font-semibold text-ink'>{profile.role}</p>
+        <p className='mt-3 max-w-[36ch] text-body-lg text-muted'>
+          {profile.headline}
+        </p>
+        <div className='mt-10 flex flex-wrap gap-3'>
+          <ButtonLink href={`mailto:${contact.email}`}>{t.primary}</ButtonLink>
+          <ButtonLink href='#proyek' variant='secondary'>
+            {t.secondary}
+          </ButtonLink>
+        </div>
+      </div>
+
+      <div className='relative order-1 -mx-6 h-[55svh] overflow-hidden md:-mx-10 lg:order-2 lg:col-span-6 lg:mx-0 lg:-mr-16 lg:h-auto lg:self-end lg:overflow-visible'>
+        <Glow
+          variant='halo'
+          className='inset-x-[8%] top-[6%] bottom-[18%] lg:inset-x-[4%]'
+        />
+        <Parallax className='relative h-full [mask-image:linear-gradient(to_bottom,black_72%,transparent)]'>
+          <Image
+            src={portrait.src}
+            width={portrait.width}
+            height={portrait.height}
+            alt={t.photoAlt}
+            loading='eager'
+            fetchPriority='high'
+            preload
+            sizes='(min-width: 1024px) 50vw, 100vw'
+            className='mx-auto h-full w-auto max-w-none object-cover object-top grayscale lg:h-auto lg:w-full lg:max-w-[620px]'
+          />
+        </Parallax>
+      </div>
+    </section>
+  );
+}
+
+/** Placeholder di static shell: menahan tinggi hero sampai konten berbahasa tiba. */
+export function HeroFallback() {
+  return (
+    <section
+      aria-busy='true'
+      className='page-container min-h-[calc(100svh-72px)]'
+    >
+      <p role='status' className='sr-only'>
+        Memuat
+      </p>
+    </section>
+  );
+}

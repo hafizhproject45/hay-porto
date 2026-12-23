@@ -1,5 +1,6 @@
 export { AmbientGlow } from './components/AmbientGlow';
 export { HeaderFrame } from './components/HeaderFrame';
+export { HeroFallback } from './components/Hero';
 export { SiteFooter } from './components/SiteFooter';
 export type {
   Contact,
